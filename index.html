@@ -1933,183 +1933,175 @@
     }
 
   
-    /* ============ v3.9 ULTRA-CLEAN PRO COMBAT HUD ============ */
-    #game-screen {
-      padding: 6px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)) !important;
-    }
-    .hud-top {
-      gap: 8px !important;
-      align-items: flex-start !important;
-    }
-    .hp-block {
-      max-width: 220px !important;
-    }
-    .hp-header {
-      font-size: 11px !important;
-      margin-bottom: 2px !important;
-    }
-    .hp-bar-outer {
-      height: 8px !important;
-    }
-    .hud-center-timer {
-      gap: 3px !important;
-    }
-    .timer-box {
-      padding: 2px 12px !important;
-      font-size: 14px !important;
-    }
-    .match-meta {
-      gap: 4px !important;
-    }
-    #hud-room-badge {
+    
+  
+    /* ============ v4.0 ULTRA-MINIMAL AR COMBAT HUD ============ */
+    /* Hide arm, weapon cutout, lock text, camera/torch/eyedropper, hotbar, bloated ammo box */
+    #fp-weapon-container,
+    #fp-arm-img,
+    #fp-weapon-img,
+    #fp-muzzle-flash,
+    #lock-tag,
+    #hud-weapon-hotbar,
+    #btn-toggle-cam,
+    #btn-eyedrop-game,
+    #btn-torch,
+    #hud-room-badge,
+    #btn-mute-game,
+    #hud-weapon-name,
+    .ammo-panel > div,
+    .left-btns {
       display: none !important;
     }
-    #btn-exit-match {
-      padding: 3px 10px !important;
-      font-size: 11px !important;
-      min-width: auto !important;
-    }
-    #btn-mute-game {
-      padding: 3px 7px !important;
-      font-size: 11px !important;
-    }
 
-    /* Abilities moved to LEFT edge (zero overlap with right hotbar!) */
-    .abilities-bar {
-      left: max(10px, env(safe-area-inset-left)) !important;
-      right: auto !important;
-      top: 28% !important;
-      transform: none !important;
-      gap: 6px !important;
+    /* Clean pure top bar: P1 HP | Timer + Exit | P2 HP */
+    #game-screen {
+      padding: 8px max(14px, env(safe-area-inset-right)) 12px max(14px, env(safe-area-inset-left)) !important;
     }
-    .ability-btn {
-      width: 38px !important;
-      height: 36px !important;
-      font-size: 13px !important;
-      border-radius: 10px !important;
-      background: rgba(8, 14, 24, 0.62) !important;
-      backdrop-filter: blur(6px);
-    }
-    .ability-btn span {
-      font-size: 7.5px !important;
-    }
-
-    /* Clean compact bottom bar: ammo pill stays TIGHT in the corner */
-    .hud-bottom {
-      align-items: flex-end !important;
-      justify-content: space-between !important;
-      gap: 8px !important;
-    }
-    .hud-left-cluster {
-      width: auto !important;
-      max-width: 195px !important;
-      gap: 4px !important;
+    .hud-top {
+      gap: 10px !important;
       align-items: flex-start !important;
     }
-    .hud-weapon-hotbar {
-      gap: 4px !important;
-      flex-wrap: nowrap !important;
-      max-width: 190px !important;
-      overflow-x: auto !important;
-      scrollbar-width: none;
-    }
-    .hud-weapon-hotbar::-webkit-scrollbar { display: none; }
-    .hotbar-slot {
-      min-width: 46px !important;
-      padding: 3px 4px !important;
-      background: rgba(8, 14, 24, 0.68) !important;
-    }
-    .hotbar-slot img {
-      width: 34px !important;
-      height: 15px !important;
-    }
-    .clip-card.ammo-panel {
-      width: fit-content !important;
-      min-width: 0 !important;
-      max-width: 175px !important;
-      padding: 4px 8px !important;
-      gap: 8px !important;
-      background: rgba(8, 14, 24, 0.72) !important;
-      backdrop-filter: blur(6px);
-    }
-    .ammo-num {
-      font-size: 19px !important;
-      line-height: 1.05 !important;
-    }
-    .ammo-weapon-name {
-      font-size: 8.5px !important;
-      letter-spacing: 0.4px !important;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 105px;
-    }
-    #btn-reload {
-      padding: 4px 8px !important;
-      font-size: 14px !important;
-      min-width: 32px !important;
+    .hp-block { max-width: 240px !important; }
+    .hp-header { font-size: 11px !important; margin-bottom: 3px !important; }
+    .hp-bar-outer { height: 9px !important; }
+    .hud-center-timer { gap: 4px !important; }
+    .timer-box { padding: 3px 14px !important; font-size: 15px !important; }
+    #btn-exit-match {
+      padding: 3px 12px !important;
+      font-size: 11px !important;
+      min-width: auto !important;
+      font-weight: 900 !important;
     }
 
-    /* Tiny icon-only utility cluster floating clean at top-right under HP bar */
-    .left-btns {
+    /* Reticle stays crisp & central */
+    #reticle-wrap {
+      pointer-events: none !important;
+    }
+
+    /* SIDE 1 (LEFT/RIGHT per RTL): Abilities (درع / فلاش / إسعاف) stacked cleanly */
+    .abilities-bar {
       position: fixed !important;
-      top: 46px !important;
-      right: max(12px, env(safe-area-inset-right)) !important;
+      right: max(14px, env(safe-area-inset-right)) !important;
+      left: auto !important;
+      top: 50% !important;
+      transform: translateY(-56%) !important;
       display: flex !important;
-      gap: 5px !important;
+      flex-direction: column !important;
+      gap: 8px !important;
       z-index: 25 !important;
+    }
+    .ability-btn {
+      width: 50px !important;
+      height: 50px !important;
+      font-size: 16px !important;
+      border-radius: 12px !important;
+      background: rgba(8, 14, 24, 0.72) !important;
+      border: 1.5px solid rgba(0, 240, 255, 0.35) !important;
+      backdrop-filter: blur(8px);
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .ability-btn span {
+      font-size: 9px !important;
+      font-weight: 800 !important;
+      margin-top: 1px !important;
+    }
+
+    /* Bottom bar: ONLY [تبديل + R] on one side, [ADS + FIRE] on the other side! */
+    .hud-bottom {
+      position: fixed !important;
+      left: max(16px, env(safe-area-inset-left)) !important;
+      right: max(16px, env(safe-area-inset-right)) !important;
+      bottom: max(14px, env(safe-area-inset-bottom)) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-end !important;
+      justify-content: space-between !important;
+      width: auto !important;
+      padding: 0 !important;
+      z-index: 25 !important;
+    }
+    .hud-left-cluster {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 10px !important;
+      width: auto !important;
+      max-width: none !important;
       margin: 0 !important;
     }
-    .hud-mini-icon {
-      width: 32px !important;
-      height: 32px !important;
-      min-width: 32px !important;
+    .clip-card.ammo-panel {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      clip-path: none !important;
       padding: 0 !important;
+      margin: 0 !important;
+      width: auto !important;
+      min-width: 0 !important;
+      backdrop-filter: none !important;
+    }
+    .v4-reload-btn {
+      width: 56px !important;
+      height: 56px !important;
+      min-width: 56px !important;
+      border-radius: 50% !important;
+      font-size: 22px !important;
+      font-weight: 900 !important;
+      letter-spacing: 0 !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      font-size: 14px !important;
-      border-radius: 9px !important;
-      background: rgba(8, 14, 24, 0.62) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      backdrop-filter: blur(6px);
+      background: rgba(8, 14, 24, 0.78) !important;
+      border: 2px solid rgba(0, 240, 255, 0.65) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25) !important;
+      backdrop-filter: blur(8px);
+      padding: 0 !important;
+    }
+    .hud-right-cluster {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-end !important;
+      gap: 12px !important;
+      margin: 0 !important;
+    }
+    .fire-btn {
+      width: 78px !important;
+      height: 78px !important;
+    }
+    .ads-btn {
+      width: 56px !important;
+      height: 56px !important;
     }
 
-    /* Lock badge cleanly below reticle, NEVER behind the weapon! */
-    #lock-tag {
-      bottom: -24px !important;
-      top: auto !important;
-      font-size: 10px !important;
-      padding: 2px 8px !important;
-      letter-spacing: 0.5px !important;
+    /* Compact switch button placed cleanly beside R */
+    #btn-cycle-weapon {
+      display: flex !important;
+      position: static !important;
+      width: 54px !important;
+      height: 54px !important;
+      border-radius: 14px !important;
+      font-size: 18px !important;
     }
 
-    /* Centered, unobstructed, crisp gripping arm + weapon rig */
-    #fp-weapon-container {
-      bottom: -14px !important;
-      left: 50% !important;
-      margin-left: -260px !important;
-      transform: scale(0.76) !important;
-      transform-origin: 50% 100% !important;
-    }
     @media (orientation: landscape) and (max-height: 540px) {
-      #fp-weapon-container {
-        bottom: -18px !important;
-        margin-left: -260px !important;
-        transform: scale(0.68) !important;
-      }
-      .left-btns { top: 40px !important; }
-      .abilities-bar { top: 24% !important; }
+      .ability-btn { width: 44px !important; height: 42px !important; font-size: 14px !important; }
+      .ability-btn span { font-size: 8px !important; }
+      .abilities-bar { gap: 6px !important; top: 48% !important; }
+      .fire-btn { width: 72px !important; height: 72px !important; }
+      .ads-btn { width: 52px !important; height: 52px !important; }
+      .v4-reload-btn { width: 50px !important; height: 50px !important; min-width: 50px !important; font-size: 20px !important; }
+      #btn-cycle-weapon { width: 48px !important; height: 48px !important; font-size: 16px !important; }
     }
     @media (orientation: portrait) and (max-width: 780px) {
-      #fp-weapon-container {
-        bottom: 92px !important;
-        margin-left: -260px !important;
-        transform: scale(0.62) !important;
-      }
-      .hud-left-cluster { max-width: 58% !important; }
-      .left-btns { top: 82px !important; }
-      .abilities-bar { top: 34% !important; }
+      .ability-btn { width: 46px !important; height: 46px !important; }
+      .abilities-bar { top: 46% !important; }
+      .fire-btn { width: 76px !important; height: 76px !important; }
+      .ads-btn { width: 54px !important; height: 54px !important; }
     }
 
   </style>
@@ -2149,7 +2141,7 @@
 
       <div class="status-pills">
         <div class="coin-pill">🪙 <span id="lobby-coins">500</span></div>
-        <div class="pill"><span class="dot" id="net-dot"></span><span id="mode-status-text">AR • v3.9</span></div>
+        <div class="pill"><span class="dot" id="net-dot"></span><span id="mode-status-text">AR • v4.0</span></div>
         <button class="btn-tac btn-icon" id="btn-mute-top" title="كتم / تشغيل الصوت">🔊</button>
         <button class="btn-tac btn-icon" id="btn-settings-open">⚙️</button>
       </div>
@@ -2269,15 +2261,16 @@
     <div class="hud-bottom">
       <div class="hud-left-cluster interactive">
         <div class="hud-weapon-hotbar" id="hud-weapon-hotbar"></div>
+        <button class="ability-btn v4-side-btn" id="btn-cycle-weapon" title="تبديل السلاح">🔄<span>تبديل</span></button>
         <div class="clip-card ammo-panel">
           <div>
             <div class="ammo-num" id="hud-ammo">12 <span>/ ∞</span></div>
             <div class="ammo-weapon-name" id="hud-weapon-name">VP-9 TACTICAL</div>
           </div>
-          <button class="btn-tac btn-icon" id="btn-reload" title="إعادة التعمير">↻</button>
+          <button class="btn-tac btn-icon v4-reload-btn" id="btn-reload" title="إعادة التعمير">R</button>
         </div>
         <div class="left-btns">
-          <button class="btn-tac btn-icon hud-mini-icon" id="btn-cycle-weapon" title="تبديل السلاح" style="display:none;">🔄</button>
+          
           <button class="btn-tac btn-icon hud-mini-icon" id="btn-toggle-cam" title="تشغيل/إيقاف الكاميرا">📷</button>
           <button class="btn-tac btn-icon hud-mini-icon" id="btn-eyedrop-game" title="التقاط لون الخصم">🎯</button>
           <button class="btn-tac btn-icon hud-mini-icon" id="btn-torch" title="كشاف الكاميرا">🔦</button>

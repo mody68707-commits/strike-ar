@@ -1,4 +1,4 @@
-const CACHE_NAME = 'strike-ar-v3.9';
+const CACHE_NAME = 'strike-ar-v4.0';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
