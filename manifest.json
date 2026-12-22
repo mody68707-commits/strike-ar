@@ -6,7 +6,7 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
-  "orientation": "any",
+  "orientation": "landscape",
   "lang": "ar",
   "dir": "rtl",
   "background_color": "#050911",

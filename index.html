@@ -1063,7 +1063,7 @@
       position: fixed;
       top: 66px;
       left: 50%;
-      transform: translateX(-50%) translateY(-80px);
+      transform: translateX(-50%) translateY(-180px);
       z-index: 60;
       padding: 10px 18px;
       background: rgba(8, 20, 36, 0.94);
@@ -1076,6 +1076,7 @@
       pointer-events: none;
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast:not(.show) { opacity: 0; visibility: hidden; }
 
 
     .coin-pill {
@@ -1753,7 +1754,7 @@
         <div class="match-meta">
           <span id="hud-room-badge" class="pill" style="padding:2px 8px;font-size:10px;">PRACTICE</span>
           <button class="btn-tac btn-icon" style="padding:3px 8px;font-size:11px;" id="btn-mute-game">🔊</button>
-          <button class="btn-tac btn-icon btn-danger" style="padding:3px 8px;font-size:11px;" id="btn-exit-match">✕</button>
+          <button class="btn-tac btn-icon btn-danger" style="padding:5px 12px;font-size:12px;font-weight:900;min-width:68px;" id="btn-exit-match">✕ خروج</button>
         </div>
       </div>
 
@@ -3152,6 +3153,14 @@
     async function startMatch(mode) {
       SFX.unlock();
       SFX.uiClick();
+      try {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
+      } catch (_) {}
       state.mode = mode;
       state.hp = state.MAX_HP;
       state.enemyHp = state.MAX_HP;
@@ -3198,7 +3207,8 @@
       let cVal = 3;
       cdn.textContent = cVal;
       SFX.tone(540, 540, 0.14, 'triangle', 0.16);
-      const cdTimer = setInterval(() => {
+      clearInterval(state.cdTimer);
+      state.cdTimer = setInterval(() => {
         cVal--;
         if (cVal > 0) {
           cdn.textContent = cVal;
@@ -3208,7 +3218,7 @@
           SFX.tone(880, 1080, 0.25, 'sawtooth', 0.2);
           state.countdownActive = false;
         } else {
-          clearInterval(cdTimer);
+          clearInterval(state.cdTimer);
           cd.classList.add('hidden');
         }
       }, 650);
@@ -3812,7 +3822,11 @@
     $('btn-exit-match').addEventListener('click', () => {
       SFX.uiClick();
       clearInterval(state.timerHandle);
+      clearInterval(state.cdTimer);
+      state.countdownActive = false;
+      $('countdown-overlay').classList.add('hidden');
       stopCamera();
+      if (state.mode === 'mp') cleanPeer();
       switchScreen('start');
     });
 
