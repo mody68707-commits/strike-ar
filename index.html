@@ -1932,6 +1932,186 @@
       100% { opacity: 0; transform: scale(0.35) rotate(0deg); }
     }
 
+  
+    /* ============ v3.9 ULTRA-CLEAN PRO COMBAT HUD ============ */
+    #game-screen {
+      padding: 6px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)) !important;
+    }
+    .hud-top {
+      gap: 8px !important;
+      align-items: flex-start !important;
+    }
+    .hp-block {
+      max-width: 220px !important;
+    }
+    .hp-header {
+      font-size: 11px !important;
+      margin-bottom: 2px !important;
+    }
+    .hp-bar-outer {
+      height: 8px !important;
+    }
+    .hud-center-timer {
+      gap: 3px !important;
+    }
+    .timer-box {
+      padding: 2px 12px !important;
+      font-size: 14px !important;
+    }
+    .match-meta {
+      gap: 4px !important;
+    }
+    #hud-room-badge {
+      display: none !important;
+    }
+    #btn-exit-match {
+      padding: 3px 10px !important;
+      font-size: 11px !important;
+      min-width: auto !important;
+    }
+    #btn-mute-game {
+      padding: 3px 7px !important;
+      font-size: 11px !important;
+    }
+
+    /* Abilities moved to LEFT edge (zero overlap with right hotbar!) */
+    .abilities-bar {
+      left: max(10px, env(safe-area-inset-left)) !important;
+      right: auto !important;
+      top: 28% !important;
+      transform: none !important;
+      gap: 6px !important;
+    }
+    .ability-btn {
+      width: 38px !important;
+      height: 36px !important;
+      font-size: 13px !important;
+      border-radius: 10px !important;
+      background: rgba(8, 14, 24, 0.62) !important;
+      backdrop-filter: blur(6px);
+    }
+    .ability-btn span {
+      font-size: 7.5px !important;
+    }
+
+    /* Clean compact bottom bar: ammo pill stays TIGHT in the corner */
+    .hud-bottom {
+      align-items: flex-end !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+    }
+    .hud-left-cluster {
+      width: auto !important;
+      max-width: 195px !important;
+      gap: 4px !important;
+      align-items: flex-start !important;
+    }
+    .hud-weapon-hotbar {
+      gap: 4px !important;
+      flex-wrap: nowrap !important;
+      max-width: 190px !important;
+      overflow-x: auto !important;
+      scrollbar-width: none;
+    }
+    .hud-weapon-hotbar::-webkit-scrollbar { display: none; }
+    .hotbar-slot {
+      min-width: 46px !important;
+      padding: 3px 4px !important;
+      background: rgba(8, 14, 24, 0.68) !important;
+    }
+    .hotbar-slot img {
+      width: 34px !important;
+      height: 15px !important;
+    }
+    .clip-card.ammo-panel {
+      width: fit-content !important;
+      min-width: 0 !important;
+      max-width: 175px !important;
+      padding: 4px 8px !important;
+      gap: 8px !important;
+      background: rgba(8, 14, 24, 0.72) !important;
+      backdrop-filter: blur(6px);
+    }
+    .ammo-num {
+      font-size: 19px !important;
+      line-height: 1.05 !important;
+    }
+    .ammo-weapon-name {
+      font-size: 8.5px !important;
+      letter-spacing: 0.4px !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 105px;
+    }
+    #btn-reload {
+      padding: 4px 8px !important;
+      font-size: 14px !important;
+      min-width: 32px !important;
+    }
+
+    /* Tiny icon-only utility cluster floating clean at top-right under HP bar */
+    .left-btns {
+      position: fixed !important;
+      top: 46px !important;
+      right: max(12px, env(safe-area-inset-right)) !important;
+      display: flex !important;
+      gap: 5px !important;
+      z-index: 25 !important;
+      margin: 0 !important;
+    }
+    .hud-mini-icon {
+      width: 32px !important;
+      height: 32px !important;
+      min-width: 32px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 14px !important;
+      border-radius: 9px !important;
+      background: rgba(8, 14, 24, 0.62) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Lock badge cleanly below reticle, NEVER behind the weapon! */
+    #lock-tag {
+      bottom: -24px !important;
+      top: auto !important;
+      font-size: 10px !important;
+      padding: 2px 8px !important;
+      letter-spacing: 0.5px !important;
+    }
+
+    /* Centered, unobstructed, crisp gripping arm + weapon rig */
+    #fp-weapon-container {
+      bottom: -14px !important;
+      left: 50% !important;
+      margin-left: -260px !important;
+      transform: scale(0.76) !important;
+      transform-origin: 50% 100% !important;
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      #fp-weapon-container {
+        bottom: -18px !important;
+        margin-left: -260px !important;
+        transform: scale(0.68) !important;
+      }
+      .left-btns { top: 40px !important; }
+      .abilities-bar { top: 24% !important; }
+    }
+    @media (orientation: portrait) and (max-width: 780px) {
+      #fp-weapon-container {
+        bottom: 92px !important;
+        margin-left: -260px !important;
+        transform: scale(0.62) !important;
+      }
+      .hud-left-cluster { max-width: 58% !important; }
+      .left-btns { top: 82px !important; }
+      .abilities-bar { top: 34% !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1969,7 +2149,7 @@
 
       <div class="status-pills">
         <div class="coin-pill">🪙 <span id="lobby-coins">500</span></div>
-        <div class="pill"><span class="dot" id="net-dot"></span><span id="mode-status-text">AR READY</span></div>
+        <div class="pill"><span class="dot" id="net-dot"></span><span id="mode-status-text">AR • v3.9</span></div>
         <button class="btn-tac btn-icon" id="btn-mute-top" title="كتم / تشغيل الصوت">🔊</button>
         <button class="btn-tac btn-icon" id="btn-settings-open">⚙️</button>
       </div>
@@ -2062,7 +2242,7 @@
         <line x1="8" y1="52" x2="22" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
         <line x1="52" y1="52" x2="38" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
       </svg>
-      <div id="lock-tag">TARGET LOCK</div>
+      <div id="lock-tag">تم رصد الهدف</div>
     </div>
 
     <div class="abilities-bar interactive">
@@ -2072,7 +2252,7 @@
     </div>
 
     <div class="reload-bar-wrap hidden" id="reload-bar-wrap">
-      <div style="font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--cyan);margin-bottom:3px;">RELOADING...</div>
+      <div style="font-size:10px;font-weight:900;letter-spacing:1.5px;color:var(--cyan);margin-bottom:3px;">جاري التعمير...</div>
       <div class="reload-bar-bg"><div class="reload-sweet-spot"></div><div class="reload-bar-fill" id="reload-bar-fill"></div></div>
     </div>
 
@@ -2094,13 +2274,13 @@
             <div class="ammo-num" id="hud-ammo">12 <span>/ ∞</span></div>
             <div class="ammo-weapon-name" id="hud-weapon-name">VP-9 TACTICAL</div>
           </div>
-          <button class="btn-tac btn-icon" id="btn-reload">↻ R</button>
+          <button class="btn-tac btn-icon" id="btn-reload" title="إعادة التعمير">↻</button>
         </div>
         <div class="left-btns">
-          <button class="btn-tac btn-icon" id="btn-cycle-weapon">🔄 التالي</button>
-          <button class="btn-tac btn-icon" id="btn-toggle-cam">📷 الكاميرا</button>
-          <button class="btn-tac btn-icon" id="btn-eyedrop-game">🎯 التقاط اللون</button>
-          <button class="btn-tac btn-icon" id="btn-torch">🔦 كشاف</button>
+          <button class="btn-tac btn-icon hud-mini-icon" id="btn-cycle-weapon" title="تبديل السلاح" style="display:none;">🔄</button>
+          <button class="btn-tac btn-icon hud-mini-icon" id="btn-toggle-cam" title="تشغيل/إيقاف الكاميرا">📷</button>
+          <button class="btn-tac btn-icon hud-mini-icon" id="btn-eyedrop-game" title="التقاط لون الخصم">🎯</button>
+          <button class="btn-tac btn-icon hud-mini-icon" id="btn-torch" title="كشاف الكاميرا">🔦</button>
         </div>
       </div>
 
